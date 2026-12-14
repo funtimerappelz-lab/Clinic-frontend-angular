@@ -1,0 +1,6 @@
+<div class="doctor-heading"><i>{{ initials(name) }}</i><span class="provider-status">AVAILABLE</span></div>
+<span class="eyebrow">{{ specialty }}</span>
+<h2>{{ name }}</h2>
+<p>{{ email }}</p>
+<div class="doctor-meta"><span>⌖ {{ room }}</span><span>◷ {{ visitsToday }} visits today</span></div>
+<button class="link-button" type="button" (click)="schedule.emit(doctorId)">View schedule →</button>

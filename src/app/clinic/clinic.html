@@ -1,0 +1,67 @@
+@if(!user()){
+  <main class="login">
+    <section class="login-art">
+      <span class="brand">
+        <span class="brand-icon">✚</span>
+        <span>NORTHSTAR<small>CLINIC OPERATIONS</small></span>
+      </span>
+      <div class="login-message">
+        <span class="eyebrow">CARE, CONNECTED</span>
+        <h1>Better days<br>begin with<br><em>better care.</em></h1>
+        <p>A calm, organized workspace for the people who care for people.</p>
+      </div>
+      <div class="login-foot">
+        <span>● STAFF PORTAL</span>
+        <span>DEMO ENVIRONMENT · FICTIONAL DATA</span>
+      </div>
+    </section>
+    <section class="login-side">
+      <div class="login-card">
+        <div class="mobile-brand">
+          <span class="brand-icon">✚</span> NORTHSTAR
+        </div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your clinic</h2>
+        <p class="muted">Choose a demo role or enter your staff account.</p>
+        <form (submit)="$event.preventDefault();signIn()">
+          <label>Email address<input type="email" required placeholder="name@northstar.demo" [value]="email()" (input)="email.set($any($event.target).value)"></label>
+          <label>Password<input type="password" required placeholder="Enter password" [value]="password()" (input)="password.set($any($event.target).value)"></label>
+          @if(authError()){<p class="error" role="alert">{{authError()}}</p>}
+          <button class="button primary full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <details class="demo-access">
+          <summary>Demo staff accounts</summary>
+          @for(u of demoUsers;track u.id){
+            <button type="button" (click)="useDemo(u)">
+              <b>{{roleLabel(u.role)}}</b>
+              <span>{{u.email}}</span>
+              <i>Use →</i>
+            </button>
+          }
+        </details>
+        <small class="demo-notice">Fictional records · For demonstration only</small>
+      </div>
+    </section>
+  </main>
+} @else {
+  <div class="app-shell"><app-clinic-sidebar [ctx]="self"/>
+  <main class="clinic-main"><header class="topbar">
+    <div>
+      <span class="eyebrow">NORTHSTAR / {{viewTitle()}}</span>
+      <h1>{{viewTitle()}}</h1>
+    </div>
+    <div class="topbar-meta">
+      <span>{{todayLabel}}</span>
+      <span class="role-chip">{{roleLabel(user()!.role)}}</span>
+    </div>
+  </header>
+  <div class="content-area">
+    <app-clinic-overview [clinic]="self"></app-clinic-overview>
+    <app-clinic-appointments [clinic]="self"></app-clinic-appointments>
+    <app-clinic-patients [clinic]="self"></app-clinic-patients>
+    <app-clinic-doctors [clinic]="self"></app-clinic-doctors>
+    <app-clinic-billing [clinic]="self"></app-clinic-billing>
+    <app-clinic-prescriptions [clinic]="self"></app-clinic-prescriptions>
+    <app-clinic-medical-history [clinic]="self"></app-clinic-medical-history>
+  </div><footer class="app-footer">Northstar Clinic · Demo records are fictional and stored in this browser.</footer></main>@if(toast()){<div class="toast" role="status">{{toast()}}<button aria-label="Dismiss notification" (click)="toast.set('')">×</button></div>}</div>
+}
